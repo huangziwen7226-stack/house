@@ -2,500 +2,453 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="个人品牌主页，展示个人介绍、技能与作品。">
-  <meta name="theme-color" content="#f5f7fc">
-  <title>我的个人主页</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Zyman Huang - Fitness, Strength and Lifestyle">
+<title>ZYMAN HUANG | FITNESS & LIFESTYLE</title>
 
-  <style>
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      scroll-behavior: smooth;
-    }
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  scroll-behavior: smooth;
+}
 
-    body {
-      font-family: "Microsoft YaHei", Arial, sans-serif;
-      background: #f5f7fc;
-      color: #17243b;
-      line-height: 1.8;
-    }
+body {
+  font-family: Arial, "Microsoft YaHei", sans-serif;
+  background: #101010;
+  color: #fff;
+  line-height: 1.7;
+}
 
-    a {
-      text-decoration: none;
-      color: inherit;
-    }
+a { text-decoration: none; color: inherit; }
 
-    .container {
-      width: min(1100px, 90%);
-      margin: auto;
-    }
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
 
-    /* 顶部导航 */
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(255,255,255,.94);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid #e7eaf1;
-    }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(16,16,16,.95);
+  border-bottom: 1px solid #292929;
+}
 
-    .nav {
-      min-height: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
+.nav {
+  min-height: 75px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+}
 
-    .logo {
-      font-size: 22px;
-      font-weight: 800;
-      color: #173d76;
-    }
+.logo {
+  font-size: 21px;
+  font-weight: 900;
+  letter-spacing: 2px;
+}
 
-    nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 25px;
-    }
+.logo span, .orange { color: #ff702d; }
 
-    nav a {
-      font-size: 14px;
-      color: #526079;
-    }
+nav {
+  display: flex;
+  gap: 25px;
+  flex-wrap: wrap;
+}
 
-    nav a:hover {
-      color: #2563eb;
-    }
+nav a {
+  color: #ccc;
+  font-size: 13px;
+  letter-spacing: 1px;
+}
 
-    /* 首页 */
-    .hero {
-      padding: 90px 0;
-      background:
-        radial-gradient(circle at 80% 20%, #dbeafe, transparent 35%),
-        linear-gradient(135deg, #fff, #eef3fc);
-    }
+nav a:hover { color: #ff702d; }
 
-    .hero-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 55px;
-    }
+/* HERO */
+.hero {
+  min-height: 650px;
+  display: flex;
+  align-items: center;
+  background:
+    linear-gradient(90deg, #101010 5%, rgba(16,16,16,.92) 45%, rgba(16,16,16,.45)),
+    url("https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=1800") center/cover;
+}
 
-    .hero-text {
-      flex: 1;
-    }
+.hero-content { padding: 100px 0; }
 
-    .tag {
-      display: inline-block;
-      padding: 6px 15px;
-      border-radius: 30px;
-      background: #e3edff;
-      color: #2457a6;
-      font-size: 13px;
-      margin-bottom: 20px;
-    }
+.eyebrow {
+  color: #ff702d;
+  letter-spacing: 4px;
+  font-size: 13px;
+  font-weight: bold;
+}
 
-    h1 {
-      font-size: clamp(34px, 5vw, 55px);
-      line-height: 1.3;
-      margin-bottom: 20px;
-    }
+.hero h1 {
+  font-size: clamp(48px, 8vw, 88px);
+  line-height: 1.05;
+  font-weight: 900;
+  margin: 22px 0;
+  letter-spacing: -2px;
+}
 
-    h1 span {
-      color: #2863c5;
-    }
+.hero h1 span { color: #ff702d; }
 
-    .hero-text p {
-      max-width: 570px;
-      color: #65728a;
-      font-size: 16px;
-      margin-bottom: 30px;
-    }
+.hero p {
+  color: #c5c5c5;
+  max-width: 540px;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
 
-    .btn {
-      display: inline-block;
-      padding: 12px 25px;
-      background: #2458a6;
-      color: white;
-      border-radius: 8px;
-      font-size: 14px;
-      margin-right: 10px;
-      transition: .2s;
-    }
+.btn {
+  display: inline-block;
+  padding: 13px 28px;
+  background: #ff702d;
+  color: #111;
+  font-size: 13px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  transition: .2s;
+}
 
-    .btn:hover {
-      background: #173d76;
-      transform: translateY(-2px);
-    }
+.btn:hover {
+  background: white;
+  transform: translateY(-3px);
+}
 
-    .btn-outline {
-      background: white;
-      color: #2458a6;
-      border: 1px solid #cbd8eb;
-    }
+.btn-outline {
+  margin-left: 10px;
+  border: 1px solid #777;
+  background: transparent;
+  color: white;
+}
 
-    .btn-outline:hover {
-      color: white;
-    }
+/* STATS */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  border-bottom: 1px solid #303030;
+  background: #181818;
+}
 
-    /* 头像 */
-    .avatar-wrap {
-      flex: 0 0 280px;
-      text-align: center;
-    }
+.stat {
+  padding: 30px 15px;
+  text-align: center;
+  border-right: 1px solid #303030;
+}
 
-    .avatar {
-      width: 240px;
-      height: 240px;
-      margin: auto;
-      border-radius: 50%;
-      border: 9px solid white;
-      background: linear-gradient(135deg, #2458a6, #81b8f5);
-      box-shadow: 0 15px 45px #244b8425;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: white;
-      font-size: 76px;
-      font-weight: bold;
-      overflow: hidden;
-    }
+.stat strong {
+  color: #ff702d;
+  font-size: 23px;
+  display: block;
+}
 
-    .avatar img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
+.stat span {
+  color: #aaa;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
 
-    .avatar-caption {
-      color: #75829a;
-      font-size: 13px;
-      margin-top: 15px;
-    }
+/* SECTIONS */
+section { padding: 90px 0; }
 
-    /* 通用区域 */
-    section {
-      padding: 75px 0;
-    }
+.section-label {
+  color: #ff702d;
+  font-size: 12px;
+  letter-spacing: 4px;
+  font-weight: bold;
+}
 
-    .section-title {
-      text-align: center;
-      margin-bottom: 42px;
-    }
+.section-title {
+  font-size: clamp(30px,5vw,44px);
+  margin: 12px 0 35px;
+  font-weight: 900;
+}
 
-    .section-title h2 {
-      font-size: 30px;
-      margin-bottom: 8px;
-    }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 50px;
+  align-items: center;
+}
 
-    .section-title p {
-      color: #8792a6;
-      font-size: 14px;
-    }
+.about-image {
+  min-height: 400px;
+  background:
+    linear-gradient(0deg,rgba(0,0,0,.2),transparent),
+    url("https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=1000") center/cover;
+  border-radius: 4px;
+}
 
-    /* 关于我 */
-    .about-box {
-      background: white;
-      border-radius: 18px;
-      padding: 40px;
-      box-shadow: 0 8px 35px #253d6410;
-      color: #68758b;
-    }
+.about-text p {
+  color: #aaa;
+  margin-bottom: 18px;
+}
 
-    .about-box p {
-      margin-bottom: 15px;
-    }
+/* TRAINING */
+.training { background: #191919; }
 
-    /* 技能 */
-    .skills {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 20px;
-    }
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 20px;
+}
 
-    .skill {
-      background: white;
-      padding: 28px;
-      border-radius: 14px;
-      border: 1px solid #e9edf5;
-    }
+.card {
+  background: #222;
+  padding: 30px;
+  border-bottom: 3px solid #ff702d;
+  transition: .25s;
+}
 
-    .skill .emoji {
-      font-size: 30px;
-      margin-bottom: 12px;
-    }
+.card:hover { transform: translateY(-6px); }
 
-    .skill h3 {
-      margin-bottom: 8px;
-    }
+.card .icon {
+  font-size: 34px;
+  margin-bottom: 15px;
+}
 
-    .skill p {
-      color: #7b879a;
-      font-size: 14px;
-    }
+.card h3 {
+  margin-bottom: 12px;
+  font-size: 19px;
+}
 
-    /* 作品 */
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 22px;
-    }
+.card p {
+  color: #aaa;
+  font-size: 14px;
+}
 
-    .project {
-      background: white;
-      padding: 28px;
-      border-radius: 15px;
-      border: 1px solid #e9edf5;
-      transition: .25s;
-    }
+/* GALLERY */
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 15px;
+}
 
-    .project:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 12px 30px #233b6215;
-    }
+.gallery-item {
+  height: 280px;
+  overflow: hidden;
+  background: #292929;
+}
 
-    .project-icon {
-      width: 52px;
-      height: 52px;
-      border-radius: 12px;
-      background: #eaf1ff;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      font-size: 25px;
-      margin-bottom: 18px;
-    }
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: .4s;
+}
 
-    .project p {
-      color: #7b879a;
-      font-size: 14px;
-      margin-top: 8px;
-    }
+.gallery-item:hover img { transform: scale(1.06); }
 
-    /* 联系 */
-    .contact {
-      text-align: center;
-      background: #eaf1fc;
-      border-radius: 20px;
-      padding: 55px 25px;
-    }
+/* PHILOSOPHY */
+.quote {
+  text-align: center;
+  background: #ff702d;
+  color: #111;
+  padding: 75px 20px;
+}
 
-    .contact p {
-      color: #6c7890;
-      margin: 15px 0 25px;
-    }
+.quote h2 {
+  font-size: clamp(26px,5vw,42px);
+  font-weight: 900;
+}
 
-    footer {
-      text-align: center;
-      padding: 28px 15px;
-      color: #8a95a8;
-      font-size: 13px;
-    }
+.quote p {
+  margin-top: 12px;
+  letter-spacing: 2px;
+}
 
-    @media (max-width: 750px) {
-      .nav {
-        padding: 15px 0;
-        flex-direction: column;
-      }
+/* CONTACT */
+.contact {
+  text-align: center;
+}
 
-      nav {
-        justify-content: center;
-        gap: 15px;
-      }
+.contact p {
+  color: #aaa;
+  margin: 15px 0 28px;
+}
 
-      .hero {
-        padding: 60px 0;
-      }
+footer {
+  padding: 28px 15px;
+  text-align: center;
+  border-top: 1px solid #292929;
+  color: #777;
+  font-size: 12px;
+}
 
-      .hero-inner {
-        flex-direction: column-reverse;
-        text-align: center;
-      }
+@media(max-width:750px) {
+  .nav {
+    flex-direction: column;
+    padding: 17px 0;
+  }
 
-      .hero-text p {
-        margin-left: auto;
-        margin-right: auto;
-      }
+  nav {
+    justify-content: center;
+    gap: 13px;
+  }
 
-      .avatar-wrap {
-        flex-basis: auto;
-      }
+  .hero { min-height: 570px; }
 
-      .avatar {
-        width: 180px;
-        height: 180px;
-      }
+  .about-grid { grid-template-columns: 1fr; }
 
-      .skills,
-      .projects {
-        grid-template-columns: 1fr;
-      }
+  .about-image { min-height: 300px; }
 
-      .about-box {
-        padding: 25px;
-      }
-    }
-  </style>
+  .cards, .gallery { grid-template-columns: 1fr; }
+
+  .gallery-item { height: 300px; }
+
+  section { padding: 65px 0; }
+
+  .stats { grid-template-columns: 1fr; }
+
+  .stat { border-bottom: 1px solid #303030; }
+}
+</style>
 </head>
 
 <body>
 
-  <header>
-    <div class="container nav">
-      <div class="logo">我的个人品牌</div>
-      <nav>
-        <a href="#home">首页</a>
-        <a href="#about">关于我</a>
-        <a href="#skills">我的技能</a>
-        <a href="#projects">我的作品</a>
-        <a href="#contact">联系我</a>
-      </nav>
+<header>
+  <div class="container nav">
+    <div class="logo">ZYMAN <span>HUANG.</span></div>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#about">ABOUT</a>
+      <a href="#training">TRAINING</a>
+      <a href="#gallery">GALLERY</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<div class="hero" id="home">
+  <div class="container hero-content">
+    <div class="eyebrow">FITNESS · STRENGTH · LIFESTYLE</div>
+    <h1>BUILD YOUR<br><span>BEST SELF.</span></h1>
+    <p>
+      Welcome to my world.
+      Fitness is more than training.
+      It is discipline, consistency and the pursuit
+      of becoming a stronger version of yourself.
+    </p>
+    <a href="#about" class="btn">DISCOVER MY STORY</a>
+    <a href="#training" class="btn btn-outline">EXPLORE</a>
+  </div>
+</div>
+
+<div class="stats">
+  <div class="stat">
+    <strong>FITNESS</strong>
+    <span>ACTIVE LIFESTYLE</span>
+  </div>
+  <div class="stat">
+    <strong>STRENGTH</strong>
+    <span>TRAINING & GROWTH</span>
+  </div>
+  <div class="stat">
+    <strong>DISCIPLINE</strong>
+    <span>CONSISTENCY & FOCUS</span>
+  </div>
+</div>
+
+<section id="about">
+  <div class="container about-grid">
+    <div class="about-image"></div>
+    <div class="about-text">
+      <div class="section-label">ABOUT ME</div>
+      <h2 class="section-title">MEET<br>ZYMAN HUANG.</h2>
+      <p>
+        Hello, I'm Zyman Huang.
+        Welcome to my personal fitness space.
+      </p>
+      <p>
+        I am passionate about fitness, strength training
+        and an active lifestyle.
+        I believe that real progress comes from
+        discipline, patience and consistency.
+      </p>
+      <p>
+        This website is where I share my fitness journey,
+        training interests, experiences and inspiration.
+      </p>
     </div>
-  </header>
+  </div>
+</section>
 
-  <main>
-    <!-- 首页 -->
-    <div class="hero" id="home">
-      <div class="container hero-inner">
-        <div class="hero-text">
-          <div class="tag">个人主页 · 持续成长</div>
+<section class="training" id="training">
+  <div class="container">
+    <div class="section-label">WHAT I FOCUS ON</div>
+    <h2 class="section-title">TRAINING & LIFESTYLE</h2>
 
-          <h1>
-            你好，我是<br>
-            <span>我的名字</span>
-          </h1>
+    <div class="cards">
+      <div class="card">
+        <div class="icon">🏋️</div>
+        <h3>STRENGTH TRAINING</h3>
+        <p>Building strength through focused training and consistent effort.</p>
+      </div>
 
-          <p>
-            欢迎来到我的个人品牌主页。
-            我热爱探索新技术，关注人工智能、
-            网站开发与数字化创新。
-            用学习积累能力，用作品记录成长。
-          </p>
+      <div class="card">
+        <div class="icon">💪</div>
+        <h3>FITNESS & CONDITIONING</h3>
+        <p>Developing fitness, movement and a healthy active lifestyle.</p>
+      </div>
 
-          <a class="btn" href="#projects">查看我的作品</a>
-          <a class="btn btn-outline" href="#about">了解更多</a>
-        </div>
-
-        <div class="avatar-wrap">
-          <div class="avatar">
-            <span>我</span>
-          </div>
-          <div class="avatar-caption">
-            欢迎来到我的个人空间
-          </div>
-        </div>
+      <div class="card">
+        <div class="icon">🔥</div>
+        <h3>DISCIPLINE & GROWTH</h3>
+        <p>Staying committed, learning and improving every day.</p>
       </div>
     </div>
+  </div>
+</section>
 
-    <!-- 关于我 -->
-    <section id="about">
-      <div class="container">
-        <div class="section-title">
-          <h2>关于我</h2>
-          <p>认识我，了解我的方向与目标</p>
-        </div>
+<section id="gallery">
+  <div class="container">
+    <div class="section-label">MY FITNESS WORLD</div>
+    <h2 class="section-title">GALLERY & MOMENTS</h2>
 
-        <div class="about-box">
-          <p>
-            你好！我是一个热爱学习和探索的人。
-            我正在学习人工智能、网站开发以及自动化工具。
-          </p>
-          <p>
-            我希望通过不断学习和实践，
-            掌握更多数字化技能，制作真正有价值的项目。
-          </p>
-          <p>
-            这里是我的个人作品空间，
-            记录我的学习过程、创意想法和成长成果。
-          </p>
-        </div>
+    <div class="gallery">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?w=700" alt="Gym">
       </div>
-    </section>
-
-    <!-- 技能 -->
-    <section id="skills">
-      <div class="container">
-        <div class="section-title">
-          <h2>我的技能与兴趣</h2>
-          <p>持续学习，不断进步</p>
-        </div>
-
-        <div class="skills">
-          <div class="skill">
-            <div class="emoji">🤖</div>
-            <h3>人工智能</h3>
-            <p>探索 AI 工具，学习人工智能的应用。</p>
-          </div>
-
-          <div class="skill">
-            <div class="emoji">💻</div>
-            <h3>网站开发</h3>
-            <p>学习网页设计、HTML 和网站搭建。</p>
-          </div>
-
-          <div class="skill">
-            <div class="emoji">⚙️</div>
-            <h3>自动化工具</h3>
-            <p>探索自动化流程，提高工作效率。</p>
-          </div>
-        </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1583454110551-21f2fa2afe61?w=700" alt="Fitness training">
       </div>
-    </section>
-
-    <!-- 作品 -->
-    <section id="projects">
-      <div class="container">
-        <div class="section-title">
-          <h2>我的作品集</h2>
-          <p>每一个作品，都是成长的记录</p>
-        </div>
-
-        <div class="projects">
-          <div class="project">
-            <div class="project-icon">🌐</div>
-            <h3>个人品牌网站</h3>
-            <p>我的第一个个人网站，展示个人介绍和作品。</p>
-          </div>
-
-          <div class="project">
-            <div class="project-icon">🤖</div>
-            <h3>AI 学习项目</h3>
-            <p>持续探索人工智能工具和应用场景。</p>
-          </div>
-
-          <div class="project">
-            <div class="project-icon">⚡</div>
-            <h3>自动化探索</h3>
-            <p>记录自动化工具的学习与实践成果。</p>
-          </div>
-        </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1581009146145-b5ef050c2e1e?w=700" alt="Strength training">
       </div>
-    </section>
+    </div>
+  </div>
+</section>
 
-    <!-- 联系 -->
-    <section id="contact">
-      <div class="container">
-        <div class="contact">
-          <h2>保持联系</h2>
-          <p>感谢你访问我的个人网站，欢迎交流与合作。</p>
-          <a class="btn"
-             href="https://github.com/huangziwen7226-stack">
-            访问我的 GitHub
-          </a>
-        </div>
-      </div>
-    </section>
-  </main>
+<div class="quote">
+  <h2>NO EXCUSES. JUST PROGRESS.</h2>
+  <p>DISCIPLINE BUILDS THE DIFFERENCE.</p>
+</div>
 
-  <footer>
-    © 2026 我的个人品牌主页 · 用心创造，持续成长
-  </footer>
+<section id="contact">
+  <div class="container contact">
+    <div class="section-label">LET'S CONNECT</div>
+    <h2 class="section-title">LET'S BUILD SOMETHING STRONGER.</h2>
+    <p>Thanks for visiting my personal fitness space.</p>
+    <a class="btn"
+       href="https://github.com/huangziwen7226-stack">
+       VISIT MY GITHUB
+    </a>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  © 2026 ZYMAN HUANG. ALL RIGHTS RESERVED.
+  <br>FITNESS · STRENGTH · LIFESTYLE
+</footer>
 
 </body>
 </html>
