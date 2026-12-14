@@ -4,204 +4,498 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="我的个人网站，记录项目、创意和成长。">
-  <title>我的个人网站</title>
+  <meta name="description" content="个人品牌主页，展示个人介绍、技能与作品。">
+  <meta name="theme-color" content="#f5f7fc">
+  <title>我的个人主页</title>
+
   <style>
     * {
-      box-sizing: border-box;
       margin: 0;
       padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
     }
 
     body {
       font-family: "Microsoft YaHei", Arial, sans-serif;
-      background: #f5f7fb;
-      color: #172033;
+      background: #f5f7fc;
+      color: #17243b;
       line-height: 1.8;
     }
 
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    .container {
+      width: min(1100px, 90%);
+      margin: auto;
+    }
+
+    /* 顶部导航 */
     header {
-      background: #101a32;
-      color: white;
-      padding: 18px 8%;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255,255,255,.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid #e7eaf1;
+    }
+
+    .nav {
+      min-height: 72px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    header h2 {
-      font-size: 22px;
-    }
-
-    nav a {
-      color: #dce5ff;
-      text-decoration: none;
-      margin-left: 22px;
-      font-size: 14px;
-    }
-
-    nav a:hover {
-      color: #70b7ff;
-    }
-
-    .hero {
-      background: linear-gradient(135deg, #142342, #2856a3);
-      color: white;
-      text-align: center;
-      padding: 105px 20px;
-    }
-
-    .hero h1 {
-      font-size: clamp(32px, 6vw, 52px);
-      margin-bottom: 18px;
-    }
-
-    .hero p {
-      color: #dce7ff;
-      font-size: 17px;
-      margin-bottom: 30px;
-    }
-
-    .button {
-      display: inline-block;
-      background: #ffffff;
-      color: #244b91;
-      padding: 11px 26px;
-      border-radius: 30px;
-      text-decoration: none;
-      font-weight: bold;
-    }
-
-    section {
-      max-width: 1000px;
-      margin: auto;
-      padding: 65px 24px;
-    }
-
-    section h2 {
-      font-size: 28px;
-      text-align: center;
-      margin-bottom: 25px;
-    }
-
-    .about {
-      text-align: center;
-      color: #596579;
-      max-width: 700px;
-      margin: auto;
-    }
-
-    .projects {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 20px;
     }
 
-    .card {
+    .logo {
+      font-size: 22px;
+      font-weight: 800;
+      color: #173d76;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 25px;
+    }
+
+    nav a {
+      font-size: 14px;
+      color: #526079;
+    }
+
+    nav a:hover {
+      color: #2563eb;
+    }
+
+    /* 首页 */
+    .hero {
+      padding: 90px 0;
+      background:
+        radial-gradient(circle at 80% 20%, #dbeafe, transparent 35%),
+        linear-gradient(135deg, #fff, #eef3fc);
+    }
+
+    .hero-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 55px;
+    }
+
+    .hero-text {
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 6px 15px;
+      border-radius: 30px;
+      background: #e3edff;
+      color: #2457a6;
+      font-size: 13px;
+      margin-bottom: 20px;
+    }
+
+    h1 {
+      font-size: clamp(34px, 5vw, 55px);
+      line-height: 1.3;
+      margin-bottom: 20px;
+    }
+
+    h1 span {
+      color: #2863c5;
+    }
+
+    .hero-text p {
+      max-width: 570px;
+      color: #65728a;
+      font-size: 16px;
+      margin-bottom: 30px;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 12px 25px;
+      background: #2458a6;
+      color: white;
+      border-radius: 8px;
+      font-size: 14px;
+      margin-right: 10px;
+      transition: .2s;
+    }
+
+    .btn:hover {
+      background: #173d76;
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
       background: white;
-      padding: 28px;
-      border-radius: 16px;
-      box-shadow: 0 5px 20px rgba(20, 40, 80, 0.06);
+      color: #2458a6;
+      border: 1px solid #cbd8eb;
     }
 
-    .card h3 {
-      margin-bottom: 10px;
-      color: #244b91;
+    .btn-outline:hover {
+      color: white;
     }
 
-    .card p {
-      color: #68758a;
+    /* 头像 */
+    .avatar-wrap {
+      flex: 0 0 280px;
+      text-align: center;
+    }
+
+    .avatar {
+      width: 240px;
+      height: 240px;
+      margin: auto;
+      border-radius: 50%;
+      border: 9px solid white;
+      background: linear-gradient(135deg, #2458a6, #81b8f5);
+      box-shadow: 0 15px 45px #244b8425;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 76px;
+      font-weight: bold;
+      overflow: hidden;
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .avatar-caption {
+      color: #75829a;
+      font-size: 13px;
+      margin-top: 15px;
+    }
+
+    /* 通用区域 */
+    section {
+      padding: 75px 0;
+    }
+
+    .section-title {
+      text-align: center;
+      margin-bottom: 42px;
+    }
+
+    .section-title h2 {
+      font-size: 30px;
+      margin-bottom: 8px;
+    }
+
+    .section-title p {
+      color: #8792a6;
       font-size: 14px;
     }
 
+    /* 关于我 */
+    .about-box {
+      background: white;
+      border-radius: 18px;
+      padding: 40px;
+      box-shadow: 0 8px 35px #253d6410;
+      color: #68758b;
+    }
+
+    .about-box p {
+      margin-bottom: 15px;
+    }
+
+    /* 技能 */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+
+    .skill {
+      background: white;
+      padding: 28px;
+      border-radius: 14px;
+      border: 1px solid #e9edf5;
+    }
+
+    .skill .emoji {
+      font-size: 30px;
+      margin-bottom: 12px;
+    }
+
+    .skill h3 {
+      margin-bottom: 8px;
+    }
+
+    .skill p {
+      color: #7b879a;
+      font-size: 14px;
+    }
+
+    /* 作品 */
+    .projects {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .project {
+      background: white;
+      padding: 28px;
+      border-radius: 15px;
+      border: 1px solid #e9edf5;
+      transition: .25s;
+    }
+
+    .project:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px #233b6215;
+    }
+
+    .project-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #eaf1ff;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 25px;
+      margin-bottom: 18px;
+    }
+
+    .project p {
+      color: #7b879a;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    /* 联系 */
     .contact {
       text-align: center;
-      color: #596579;
+      background: #eaf1fc;
+      border-radius: 20px;
+      padding: 55px 25px;
+    }
+
+    .contact p {
+      color: #6c7890;
+      margin: 15px 0 25px;
     }
 
     footer {
-      background: #101a32;
-      color: #bdc9df;
       text-align: center;
-      padding: 25px;
+      padding: 28px 15px;
+      color: #8a95a8;
       font-size: 13px;
     }
 
-    @media (max-width: 600px) {
-      header {
-        justify-content: center;
+    @media (max-width: 750px) {
+      .nav {
+        padding: 15px 0;
+        flex-direction: column;
       }
 
-      nav a {
-        margin: 0 8px;
+      nav {
+        justify-content: center;
+        gap: 15px;
       }
 
       .hero {
-        padding: 75px 18px;
+        padding: 60px 0;
+      }
+
+      .hero-inner {
+        flex-direction: column-reverse;
+        text-align: center;
+      }
+
+      .hero-text p {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .avatar-wrap {
+        flex-basis: auto;
+      }
+
+      .avatar {
+        width: 180px;
+        height: 180px;
+      }
+
+      .skills,
+      .projects {
+        grid-template-columns: 1fr;
+      }
+
+      .about-box {
+        padding: 25px;
       }
     }
   </style>
 </head>
 
 <body>
+
   <header>
-    <h2>我的个人空间</h2>
-    <nav>
-      <a href="#home">首页</a>
-      <a href="#about">关于我</a>
-      <a href="#projects">我的项目</a>
-      <a href="#contact">联系我</a>
-    </nav>
+    <div class="container nav">
+      <div class="logo">我的个人品牌</div>
+      <nav>
+        <a href="#home">首页</a>
+        <a href="#about">关于我</a>
+        <a href="#skills">我的技能</a>
+        <a href="#projects">我的作品</a>
+        <a href="#contact">联系我</a>
+      </nav>
+    </div>
   </header>
 
-  <div class="hero" id="home">
-    <h1>你好，欢迎来到我的网站！</h1>
-    <p>探索科技 · 学习 AI · 创造更多可能</p>
-    <a class="button" href="#about">认识一下我</a>
-  </div>
+  <main>
+    <!-- 首页 -->
+    <div class="hero" id="home">
+      <div class="container hero-inner">
+        <div class="hero-text">
+          <div class="tag">个人主页 · 持续成长</div>
 
-  <section id="about">
-    <h2>关于我</h2>
-    <div class="about">
-      <p>
-        你好！欢迎来到我的个人网站。
-        我正在学习人工智能、网站开发和自动化工具。
-        希望通过不断学习和实践，创造有价值的作品。
-      </p>
-    </div>
-  </section>
+          <h1>
+            你好，我是<br>
+            <span>我的名字</span>
+          </h1>
 
-  <section id="projects">
-    <h2>我的项目</h2>
-    <div class="projects">
-      <div class="card">
-        <h3>个人网站</h3>
-        <p>这是我的第一个网站，记录学习和成长。</p>
-      </div>
+          <p>
+            欢迎来到我的个人品牌主页。
+            我热爱探索新技术，关注人工智能、
+            网站开发与数字化创新。
+            用学习积累能力，用作品记录成长。
+          </p>
 
-      <div class="card">
-        <h3>AI 工具</h3>
-        <p>未来计划制作实用的人工智能工具。</p>
-      </div>
+          <a class="btn" href="#projects">查看我的作品</a>
+          <a class="btn btn-outline" href="#about">了解更多</a>
+        </div>
 
-      <div class="card">
-        <h3>自动化项目</h3>
-        <p>探索利用程序提高日常工作效率。</p>
+        <div class="avatar-wrap">
+          <div class="avatar">
+            <span>我</span>
+          </div>
+          <div class="avatar-caption">
+            欢迎来到我的个人空间
+          </div>
+        </div>
       </div>
     </div>
-  </section>
 
-  <section id="contact">
-    <h2>联系我</h2>
-    <div class="contact">
-      <p>感谢你的访问，期待与你交流！</p>
-    </div>
-  </section>
+    <!-- 关于我 -->
+    <section id="about">
+      <div class="container">
+        <div class="section-title">
+          <h2>关于我</h2>
+          <p>认识我，了解我的方向与目标</p>
+        </div>
+
+        <div class="about-box">
+          <p>
+            你好！我是一个热爱学习和探索的人。
+            我正在学习人工智能、网站开发以及自动化工具。
+          </p>
+          <p>
+            我希望通过不断学习和实践，
+            掌握更多数字化技能，制作真正有价值的项目。
+          </p>
+          <p>
+            这里是我的个人作品空间，
+            记录我的学习过程、创意想法和成长成果。
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 技能 -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-title">
+          <h2>我的技能与兴趣</h2>
+          <p>持续学习，不断进步</p>
+        </div>
+
+        <div class="skills">
+          <div class="skill">
+            <div class="emoji">🤖</div>
+            <h3>人工智能</h3>
+            <p>探索 AI 工具，学习人工智能的应用。</p>
+          </div>
+
+          <div class="skill">
+            <div class="emoji">💻</div>
+            <h3>网站开发</h3>
+            <p>学习网页设计、HTML 和网站搭建。</p>
+          </div>
+
+          <div class="skill">
+            <div class="emoji">⚙️</div>
+            <h3>自动化工具</h3>
+            <p>探索自动化流程，提高工作效率。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 作品 -->
+    <section id="projects">
+      <div class="container">
+        <div class="section-title">
+          <h2>我的作品集</h2>
+          <p>每一个作品，都是成长的记录</p>
+        </div>
+
+        <div class="projects">
+          <div class="project">
+            <div class="project-icon">🌐</div>
+            <h3>个人品牌网站</h3>
+            <p>我的第一个个人网站，展示个人介绍和作品。</p>
+          </div>
+
+          <div class="project">
+            <div class="project-icon">🤖</div>
+            <h3>AI 学习项目</h3>
+            <p>持续探索人工智能工具和应用场景。</p>
+          </div>
+
+          <div class="project">
+            <div class="project-icon">⚡</div>
+            <h3>自动化探索</h3>
+            <p>记录自动化工具的学习与实践成果。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 联系 -->
+    <section id="contact">
+      <div class="container">
+        <div class="contact">
+          <h2>保持联系</h2>
+          <p>感谢你访问我的个人网站，欢迎交流与合作。</p>
+          <a class="btn"
+             href="https://github.com/huangziwen7226-stack">
+            访问我的 GitHub
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <footer>
-    © 2026 我的个人网站 · 用心创造
+    © 2026 我的个人品牌主页 · 用心创造，持续成长
   </footer>
+
 </body>
 </html>
